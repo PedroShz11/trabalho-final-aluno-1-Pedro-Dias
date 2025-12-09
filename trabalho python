@@ -1,0 +1,160 @@
+# Lista onde serão armazenados os livros (cada livro é um dicionário)
+biblioteca = []
+id_geral = 1  # controle automático de ID
+
+
+# 1) CREATE – Cadastrar um livro
+
+def cadastrar_livro():
+    """Função responsável por cadastrar novos livros na biblioteca."""
+    global id_geral
+    print("\n CADASTRO DE LIVROS")
+
+    titulo = input("Título do livro: ").strip()
+    autor = input("Autor: ").strip()
+    ano = input("Ano de publicação: ").strip()
+    disponibilidade = "Disponível"   # valor padrão ao cadastrar
+
+    # Registro armazenado como dicionário
+    biblioteca.append({
+        "id": id_geral,
+        "titulo": titulo,
+        "autor": autor,
+        "ano": ano,
+        "status": disponibilidade
+    })
+
+    print(f"\n✔ Livro '{titulo}' cadastrado com sucesso! ID: {id_geral}")
+    id_geral += 1
+
+
+
+
+# 2) READ – Listar livros cadastrado
+def listar_livros():
+    """Exibe todos os livros armazenados no sistema."""
+    print("\n LISTA DE LIVROS CADASTRADOS")
+
+    if not biblioteca:
+        print("❗ Nenhum livro cadastrado ainda.")
+        return
+
+    for livro in biblioteca:
+        print(f"ID: {livro['id']} | Título: {livro['titulo']} | "
+              f"Autor: {livro['autor']} | Ano: {livro['ano']} | "
+              f"Status: {livro['status']}")
+
+
+# 3) UPDATE – Atualizar dados de um livro
+
+def atualizar_livro():
+    """Permite editar informações de um livro já registrado."""
+    listar_livros()
+    if not biblioteca:
+        return
+
+    print("\n✏ Atualização de Registro")
+    try:
+        id_edit = int(input("Digite o ID do livro para editar: "))
+    except ValueError:
+        print(" ❗ ID inválido.")
+        return
+
+    for livro in biblioteca:
+        if livro["id"] == id_edit:
+            print("\nPressione ENTER para manter o valor atual")
+
+            novo_titulo = input(f"Novo título ({livro['titulo']}): ")
+            novo_autor = input(f"Novo autor ({livro['autor']}): ")
+            novo_ano = input(f"Novo ano ({livro['ano']}): ")
+            novo_status = input(f"Novo status [{livro['status']}]: ")
+
+            # Atualiza somente o que o usuário modificar
+            if novo_titulo: livro["titulo"] = novo_titulo
+            if novo_autor: livro["autor"] = novo_autor
+            if novo_ano: livro["ano"] = novo_ano
+            if novo_status: livro["status"] = novo_status
+
+            print("\n✔ Dados atualizados com sucesso!")
+            return
+
+    print("❗Livro não encontrado.")
+
+
+
+
+# 4) DELETE – Remover livro da biblioteca
+
+def remover_livro():
+    """Remove um livro pelo ID informado."""
+    listar_livros()
+    if not biblioteca:
+        return
+
+    try:
+        id_del = int(input("\nDigite o ID do livro para remover: "))
+    except ValueError:
+        print("❗ID inválido.")
+        return
+
+    for livro in biblioteca:
+        if livro["id"] == id_del:
+            biblioteca.remove(livro)
+            print(f"\n✔ Livro '{livro['titulo']}' removido com sucesso.")
+            return
+
+    print("❗Livro não encontrado.")
+
+
+
+# 5) RELATÓRIO – Resumo Geral do Sistema
+
+def gerar_relatorio():
+    """Mostra estatísticas e resumo geral do acervo."""
+    print("\n RELATÓRIO DA BIBLIOTECA")
+
+    if not biblioteca:
+        print("❗ Não há registros para análise.")
+        return
+
+    total = len(biblioteca)
+    disponiveis = sum(1 for x in biblioteca if x["status"] == "Disponível")
+    emprestados = total - disponiveis
+
+    print(f"Total de livros cadastrados: {total}")
+    print(f"Livros disponíveis: {disponiveis}")
+    print(f"Livros emprestados: {emprestados}")
+
+
+
+
+# MENU PRINCIPAL (loop + condicionais)
+
+def menu():
+    """Menu interativo principal do sistema."""
+    while True:
+        print("\n====== SISTEMA DE BIBLIOTECA ======")
+        print("1 - Cadastrar livro")
+        print("2 - Listar livros")
+        print("3 - Atualizar livro")
+        print("4 - Remover livro")
+        print("5 - Relatório")
+        print("6 - Sair")
+        print("==================================")
+
+        opcao = input("Escolha uma opção: ")
+
+        if opcao == "1": cadastrar_livro()
+        elif opcao == "2": listar_livros()
+        elif opcao == "3": atualizar_livro()
+        elif opcao == "4": remover_livro()
+        elif opcao == "5": gerar_relatorio()
+        elif opcao == "6":
+            print("\n Sistema encerrado. Até logo!")
+            break
+        else:
+            print("❗ Opção inválida. Tente novamente.")
+
+
+# Inicia o programa
+menu()
